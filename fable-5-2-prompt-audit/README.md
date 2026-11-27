@@ -1,6 +1,6 @@
 # Fable 5.2 prompt audit
 
-A skill from [Attention Heads](https://attentionheads.substack.com/?utm_source=github&utm_medium=readme&utm_campaign=skills). Point it at a project and it finds the instructions written for earlier Claude models that Anthropic says to reconsider on Claude Fable 5.2.
+A skill from [Attention Heads](https://www.attentionheads.ai/?utm_source=github&utm_medium=readme&utm_campaign=skills). Point it at a project and it finds the instructions written for earlier Claude models that Anthropic says to reconsider on Claude Fable 5.2.
 
 The standard is one section of Anthropic's guide, [Review instructions written for earlier models](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2#review-instructions-written-for-earlier-models), and nothing else. It is not a general prompt-quality review.
 

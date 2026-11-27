@@ -1,6 +1,6 @@
 # Relay
 
-A lightweight Codex skill from [Attention Heads](https://www.attentionheads.blog). Open a new native Codex task from the one you are in, hand it a compact brief, end your turn, and get one completion or blocker message back. The parent task then verifies the real result instead of trusting the claim.
+A lightweight Codex skill from [Attention Heads](https://www.attentionheads.ai/?utm_source=github&utm_medium=readme&utm_campaign=skills). Open a new native Codex task from the one you are in, hand it a compact brief, end your turn, and get one completion or blocker message back. The parent task then verifies the real result instead of trusting the claim.
 
 Inspired by [Eric's post](https://x.com/pvncher/status/2098841379837260144) on threads that hand work to each other.
 

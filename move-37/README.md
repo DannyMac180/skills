@@ -1,6 +1,6 @@
 # Move 37
 
-A small skill from [Attention Heads](https://attentionheads.substack.com/?utm_source=github&utm_medium=readme&utm_campaign=skills). Give it a problem or a task you're about to hand an agent, and before writing any code it steps back to find solutions you wouldn't have thought of yourself.
+A small skill from [Attention Heads](https://www.attentionheads.ai/?utm_source=github&utm_medium=readme&utm_campaign=move-37) ([skill homepage](https://www.attentionheads.ai/move-37?utm_source=github&utm_medium=readme&utm_campaign=move-37)). Give it a problem or a task you're about to hand an agent, and before writing any code it steps back to find solutions you wouldn't have thought of yourself.
 
 Inspired by AlphaGo's Move 37 and Tobi Lütke's framing of AI as a musical instrument—bringing real problems with an openness to unexpected solutions rather than just accelerating a preconceived task.
 
