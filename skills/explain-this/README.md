@@ -29,7 +29,21 @@ understanding it.
 
 ## Install
 
-Point your agent at this folder's GitHub URL and ask it to install the skill,
+**Claude Code** (plugin marketplace, one step on 2.1.275+):
+
+```text
+/plugin install explain-this --marketplace DannyMac180/skills
+```
+
+On older Claude Code: `/plugin marketplace add DannyMac180/skills`, then `/plugin install explain-this@modsmith`.
+
+**Any agent** ([skills.sh](https://skills.sh)):
+
+```bash
+npx skills add DannyMac180/skills --skill explain-this
+```
+
+Or point your agent at this folder's GitHub URL and ask it to install the skill,
 or copy the `explain-this/` folder into your agent's skills directory.
 
 **First run:** the skill will interview you before explaining anything

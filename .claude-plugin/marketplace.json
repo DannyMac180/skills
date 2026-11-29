@@ -6,12 +6,12 @@
     "url": "https://github.com/DannyMac180"
   },
   "metadata": {
-    "description": "ModSmith: a Claude Code skill for building, pricing and vetting mods, plus ready-made mods you can install one by one."
+    "description": "Dan McAteer's Claude Code skills: be-ambitious, be-delusional, move-37, fable-5-2-prompt-audit, explain-this, codex-dynamic-workflows, and ModSmith (a skill for building, pricing and vetting mods, plus ready-made mods you can install one by one)."
   },
   "plugins": [
     {
       "name": "modsmith",
-      "source": "./modsmith",
+      "source": "./skills/modsmith",
       "strict": false,
       "skills": [
         "./"
@@ -22,7 +22,7 @@
         "name": "Dan McAteer"
       },
       "license": "MIT",
-      "homepage": "https://github.com/DannyMac180/skills/tree/main/modsmith",
+      "homepage": "https://github.com/DannyMac180/skills/tree/main/skills/modsmith",
       "keywords": [
         "mods",
         "function-hooks",
@@ -33,7 +33,7 @@
     },
     {
       "name": "modsmith-all",
-      "source": "./modsmith/bundle",
+      "source": "./skills/modsmith/bundle",
       "strict": false,
       "description": "Installs the ModSmith skill and all six ModSmith mods in one go: quiz-after, next-steps-supervisor, assumption-ledger, mode-registry, effort-modes and artifact-dashboard. Remove any one later from /plugin.",
       "version": "0.2.0",
@@ -54,38 +54,155 @@
     },
     {
       "name": "quiz-after",
-      "source": "./modsmith/templates/quiz-after",
+      "source": "./skills/modsmith/templates/quiz-after",
       "description": "After Claude finishes a task that changed something, shows 2-3 questions about what was built above the prompt. One cached fork on those turns only; /quiz turns it off.",
       "category": "learning"
     },
     {
       "name": "next-steps-supervisor",
-      "source": "./modsmith/templates/next-steps-supervisor",
+      "source": "./skills/modsmith/templates/next-steps-supervisor",
       "description": "After a turn that did real work, a cached side check asks whether the goal was met, where corners were cut and what needs your approval, with next steps as buttons. /supervisor turns it off.",
       "category": "productivity"
     },
     {
       "name": "assumption-ledger",
-      "source": "./modsmith/templates/assumption-ledger",
+      "source": "./skills/modsmith/templates/assumption-ledger",
       "description": "Gives Claude a register_assumption tool and shows the turn's assumptions, decisions and considered-but-not-done items above the prompt. No model calls of its own.",
       "category": "productivity"
     },
     {
       "name": "mode-registry",
-      "source": "./modsmith/templates/mode-registry",
+      "source": "./skills/modsmith/templates/mode-registry",
       "description": "One /mode switch any mod can add a mode to; the active mode shows in the prompt footer. No model calls.",
       "category": "productivity"
     },
     {
       "name": "effort-modes",
-      "source": "./modsmith/templates/effort-modes",
+      "source": "./skills/modsmith/templates/effort-modes",
       "description": "Three modes on the /mode switch: ui (low effort), api (medium), review (max). Needs mode-registry. Each switch rebuilds the prompt cache once.",
       "category": "productivity"
     },
     {
       "name": "artifact-dashboard",
-      "source": "./modsmith/templates/artifact-dashboard",
+      "source": "./skills/modsmith/templates/artifact-dashboard",
       "description": "A one-line summary of a shared Kanban artifact above the prompt, so several Claude sessions work from the same board. No model tokens.",
+      "category": "productivity"
+    },
+    {
+      "name": "be-ambitious",
+      "source": "./skills/be-ambitious",
+      "strict": false,
+      "skills": [
+        "./"
+      ],
+      "description": "Ask for a deeper version of a task, not a bigger one: what a top professional would add, the rawest source material, the methods and tools, and an outside check that the result is right. Then rewrites your prompt to ask for exactly that.",
+      "author": {
+        "name": "Dan McAteer"
+      },
+      "license": "MIT",
+      "homepage": "https://github.com/DannyMac180/skills/tree/main/skills/be-ambitious",
+      "keywords": [
+        "prompting",
+        "planning"
+      ],
+      "category": "productivity"
+    },
+    {
+      "name": "be-delusional",
+      "source": "./skills/be-delusional",
+      "strict": false,
+      "skills": [
+        "./"
+      ],
+      "description": "Push a task's target by an order of magnitude (10x-100x, radical subtraction, total systematization, or formal proof), paired with a hard invariant and an objective proof bar. Rewrites your prompt and stops for approval.",
+      "author": {
+        "name": "Dan McAteer"
+      },
+      "license": "MIT",
+      "homepage": "https://github.com/DannyMac180/skills/tree/main/skills/be-delusional",
+      "keywords": [
+        "prompting",
+        "planning"
+      ],
+      "category": "productivity"
+    },
+    {
+      "name": "move-37",
+      "source": "./skills/move-37",
+      "strict": false,
+      "skills": [
+        "./"
+      ],
+      "description": "Step back from a proposed solution to the underlying problem, surface hidden assumptions, and generate three structurally distinct approaches, including a non-obvious \"Move 37\" option, before writing any code.",
+      "author": {
+        "name": "Dan McAteer"
+      },
+      "license": "MIT",
+      "homepage": "https://github.com/DannyMac180/skills/tree/main/skills/move-37",
+      "keywords": [
+        "problem-solving",
+        "planning"
+      ],
+      "category": "productivity"
+    },
+    {
+      "name": "fable-5-2-prompt-audit",
+      "source": "./skills/fable-5-2-prompt-audit",
+      "strict": false,
+      "skills": [
+        "./"
+      ],
+      "description": "Audit a project's prompts and instructions for lines written for earlier Claude models that Anthropic says to reconsider on Claude Fable 5.2. Reports file, line, guidance and a proposed change; edits nothing without approval.",
+      "author": {
+        "name": "Dan McAteer"
+      },
+      "license": "MIT",
+      "homepage": "https://github.com/DannyMac180/skills/tree/main/skills/fable-5-2-prompt-audit",
+      "keywords": [
+        "prompts",
+        "claude-md",
+        "migration"
+      ],
+      "category": "development"
+    },
+    {
+      "name": "explain-this",
+      "source": "./skills/explain-this",
+      "strict": false,
+      "skills": [
+        "./"
+      ],
+      "description": "Explain papers, articles and code shaped by a persistent learner profile, with comprehension quizzes and spaced-repetition review. First run interviews you (~10 min) and creates ~/.explain-this/.",
+      "author": {
+        "name": "Dan McAteer"
+      },
+      "license": "MIT",
+      "homepage": "https://github.com/DannyMac180/skills/tree/main/skills/explain-this",
+      "keywords": [
+        "learning",
+        "spaced-repetition",
+        "explain"
+      ],
+      "category": "learning"
+    },
+    {
+      "name": "codex-dynamic-workflows",
+      "source": "./skills/codex-dynamic-workflows",
+      "strict": false,
+      "skills": [
+        "./"
+      ],
+      "description": "Plan and run supervised multi-agent workflows: an orchestration artifact, goal mode, subagents or simulated work packets, approval gates, integration, verification, and reusable workflow artifacts.",
+      "author": {
+        "name": "Dan McAteer"
+      },
+      "license": "MIT",
+      "homepage": "https://github.com/DannyMac180/skills/tree/main/skills/codex-dynamic-workflows",
+      "keywords": [
+        "workflows",
+        "subagents",
+        "orchestration"
+      ],
       "category": "productivity"
     }
   ]

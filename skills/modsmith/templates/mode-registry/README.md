@@ -102,6 +102,12 @@ copy the file into your plugin by hand.
 
 ## Install / load
 
+From the marketplace (one step on Claude Code 2.1.275+):
+
+```text
+/plugin install mode-registry --marketplace DannyMac180/skills
+```
+
 ```sh
 claude plugin validate templates/mode-registry
 claude plugin test templates/mode-registry           # 4 tests, incl. a veto from a third plugin

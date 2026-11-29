@@ -28,10 +28,24 @@ Before implementing anything, it:
 
 ## Install
 
-Point your agent at the folder:
+**Claude Code** (plugin marketplace, one step on 2.1.275+):
 
 ```text
-Install the AI agent skill at https://github.com/DannyMac180/skills/tree/main/move-37
+/plugin install move-37 --marketplace DannyMac180/skills
+```
+
+On older Claude Code: `/plugin marketplace add DannyMac180/skills`, then `/plugin install move-37@modsmith`.
+
+**Any agent** ([skills.sh](https://skills.sh)):
+
+```bash
+npx skills add DannyMac180/skills --skill move-37
+```
+
+Or point your agent at the folder:
+
+```text
+Install the AI agent skill at https://github.com/DannyMac180/skills/tree/main/skills/move-37
 ```
 
 Or copy `move-37/` into your agent's skills directory (for Claude Code, `~/.claude/skills/`).

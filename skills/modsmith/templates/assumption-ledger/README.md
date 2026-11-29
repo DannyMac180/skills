@@ -73,6 +73,12 @@ that row on the next turn, as it does other command output, was not checked.
 
 ## Install and load
 
+From the marketplace (one step on Claude Code 2.1.275+):
+
+```text
+/plugin install assumption-ledger --marketplace DannyMac180/skills
+```
+
 ```sh
 claude --plugin-dir /path/to/assumption-ledger
 ```

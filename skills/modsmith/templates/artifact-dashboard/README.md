@@ -92,6 +92,12 @@ first message); conversations started while the mod is off get no brief.
 
 ## Load it
 
+From the marketplace (one step on Claude Code 2.1.275+):
+
+```text
+/plugin install artifact-dashboard --marketplace DannyMac180/skills
+```
+
 ```sh
 claude plugin validate templates/artifact-dashboard
 claude plugin test templates/artifact-dashboard

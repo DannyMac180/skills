@@ -38,10 +38,24 @@ Then it rewrites your prompt to ask for exactly that, and stops so you can revie
 
 ## Install
 
-Point your agent at the folder:
+**Claude Code** (plugin marketplace, one step on 2.1.275+):
 
 ```text
-Install the AI agent skill at https://github.com/DannyMac180/skills/tree/main/be-delusional
+/plugin install be-delusional --marketplace DannyMac180/skills
+```
+
+On older Claude Code: `/plugin marketplace add DannyMac180/skills`, then `/plugin install be-delusional@modsmith`.
+
+**Any agent** ([skills.sh](https://skills.sh)):
+
+```bash
+npx skills add DannyMac180/skills --skill be-delusional
+```
+
+Or point your agent at the folder:
+
+```text
+Install the AI agent skill at https://github.com/DannyMac180/skills/tree/main/skills/be-delusional
 ```
 
 Or copy `be-delusional/` into your agent's skills directory (for Claude Code, `~/.claude/skills/`).

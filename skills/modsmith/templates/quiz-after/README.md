@@ -100,6 +100,12 @@ set the deck up.
 
 ## Install
 
+From the marketplace (one step on Claude Code 2.1.275+):
+
+```text
+/plugin install quiz-after --marketplace DannyMac180/skills
+```
+
 ```sh
 claude plugin validate templates/quiz-after
 claude --plugin-dir templates/quiz-after

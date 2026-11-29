@@ -25,7 +25,7 @@ The second example names no model, so the new task uses your configured default.
 Point your agent at the folder:
 
 ```text
-Install the AI agent skill at https://github.com/DannyMac180/skills/tree/main/codex-relay
+Install the AI agent skill at https://github.com/DannyMac180/skills/tree/main/skills/codex-relay
 ```
 
 Or copy it manually:
