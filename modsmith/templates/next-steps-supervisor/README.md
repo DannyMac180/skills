@@ -91,6 +91,12 @@ is below it.
 
 ## Install / load
 
+From the marketplace (one step on Claude Code 2.1.275+):
+
+```text
+/plugin install next-steps-supervisor --marketplace DannyMac180/skills
+```
+
 ```
 claude --plugin-dir /path/to/next-steps-supervisor
 ```

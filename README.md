@@ -19,9 +19,43 @@ I write [**Attention Heads**](https://www.attentionheads.ai/?utm_source=github&u
 
 ## Install
 
-**Claude Code plugin marketplace (ModSmith).** Run `/plugin marketplace add DannyMac180/skills`, then `/plugin install modsmith-all@modsmith` for the skill plus all six ready-made mods, or `/plugin install modsmith@modsmith` for the skill alone and `/plugin install quiz-after@modsmith` (or any other ModSmith mod) one by one.
+### Claude Code plugin marketplace
 
-**Any agent.** If your AI agent supports skills, you can point it at the GitHub URL for a skill and ask it to install that skill:
+One step on Claude Code 2.1.275 or later:
+
+```text
+/plugin install be-ambitious --marketplace DannyMac180/skills
+```
+
+On older versions, add the marketplace once, then install by `<plugin>@modsmith`:
+
+```text
+/plugin marketplace add DannyMac180/skills
+/plugin install be-ambitious@modsmith
+```
+
+| Plugin | What you get |
+| --- | --- |
+| `be-ambitious`, `be-delusional`, `move-37`, `fable-5-2-prompt-audit`, `explain-this`, `codex-dynamic-workflows` | That skill |
+| `modsmith` | The ModSmith skill alone |
+| `modsmith-all` | The ModSmith skill plus all six ready-made mods |
+| `quiz-after`, `next-steps-supervisor`, `assumption-ledger`, `mode-registry`, `effort-modes`, `artifact-dashboard` | One ModSmith mod (`effort-modes` needs `mode-registry`) |
+
+`codex-relay` is Codex-only (it needs Codex's `create_thread` task tools), so it isn't in the Claude Code marketplace. Install it with skills.sh or by copying the folder.
+
+### skills.sh (any agent)
+
+```bash
+npx skills add DannyMac180/skills                          # pick from the list
+npx skills add DannyMac180/skills --skill move-37          # one skill
+npx skills add DannyMac180/skills --skill codex-relay -a codex -g   # a Codex skill, user scope
+```
+
+skills.sh installs `SKILL.md` skill folders only. The ModSmith mods are plugins with hooks, so install those from the marketplace.
+
+### Manual
+
+If your AI agent supports skills, you can point it at the GitHub URL for a skill and ask it to install that skill:
 
 ```text
 Install the AI agent skill at https://github.com/DannyMac180/skills/tree/main/codex-dynamic-workflows

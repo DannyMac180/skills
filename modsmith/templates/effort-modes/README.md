@@ -122,6 +122,14 @@ this mod sets effort and adds no prompt text.
 
 ## Install / load
 
+From the marketplace (one step on Claude Code 2.1.275+):
+
+```text
+/plugin install effort-modes --marketplace DannyMac180/skills
+```
+
+It needs mode-registry too: `/plugin install mode-registry --marketplace DannyMac180/skills`.
+
 ```sh
 claude plugin validate templates/effort-modes
 claude plugin test templates/effort-modes            # 5 tests

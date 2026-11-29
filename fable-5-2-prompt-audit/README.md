@@ -45,7 +45,21 @@ python3 scripts/source_check.py verify references/checklist.md https://platform.
 
 ## Install
 
-Point your agent at the folder:
+**Claude Code** (plugin marketplace, one step on 2.1.275+):
+
+```text
+/plugin install fable-5-2-prompt-audit --marketplace DannyMac180/skills
+```
+
+On older Claude Code: `/plugin marketplace add DannyMac180/skills`, then `/plugin install fable-5-2-prompt-audit@modsmith`.
+
+**Any agent** ([skills.sh](https://skills.sh)):
+
+```bash
+npx skills add DannyMac180/skills --skill fable-5-2-prompt-audit
+```
+
+Or point your agent at the folder:
 
 ```text
 Install the AI agent skill at https://github.com/DannyMac180/skills/tree/main/fable-5-2-prompt-audit

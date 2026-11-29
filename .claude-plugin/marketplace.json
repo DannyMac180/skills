@@ -6,7 +6,7 @@
     "url": "https://github.com/DannyMac180"
   },
   "metadata": {
-    "description": "ModSmith: a Claude Code skill for building, pricing and vetting mods, plus ready-made mods you can install one by one."
+    "description": "Dan McAteer's Claude Code skills: be-ambitious, be-delusional, move-37, fable-5-2-prompt-audit, explain-this, codex-dynamic-workflows, and ModSmith (a skill for building, pricing and vetting mods, plus ready-made mods you can install one by one)."
   },
   "plugins": [
     {
@@ -86,6 +86,123 @@
       "name": "artifact-dashboard",
       "source": "./modsmith/templates/artifact-dashboard",
       "description": "A one-line summary of a shared Kanban artifact above the prompt, so several Claude sessions work from the same board. No model tokens.",
+      "category": "productivity"
+    },
+    {
+      "name": "be-ambitious",
+      "source": "./be-ambitious",
+      "strict": false,
+      "skills": [
+        "./"
+      ],
+      "description": "Ask for a deeper version of a task, not a bigger one: what a top professional would add, the rawest source material, the methods and tools, and an outside check that the result is right. Then rewrites your prompt to ask for exactly that.",
+      "author": {
+        "name": "Dan McAteer"
+      },
+      "license": "MIT",
+      "homepage": "https://github.com/DannyMac180/skills/tree/main/be-ambitious",
+      "keywords": [
+        "prompting",
+        "planning"
+      ],
+      "category": "productivity"
+    },
+    {
+      "name": "be-delusional",
+      "source": "./be-delusional",
+      "strict": false,
+      "skills": [
+        "./"
+      ],
+      "description": "Push a task's target by an order of magnitude (10x-100x, radical subtraction, total systematization, or formal proof), paired with a hard invariant and an objective proof bar. Rewrites your prompt and stops for approval.",
+      "author": {
+        "name": "Dan McAteer"
+      },
+      "license": "MIT",
+      "homepage": "https://github.com/DannyMac180/skills/tree/main/be-delusional",
+      "keywords": [
+        "prompting",
+        "planning"
+      ],
+      "category": "productivity"
+    },
+    {
+      "name": "move-37",
+      "source": "./move-37",
+      "strict": false,
+      "skills": [
+        "./"
+      ],
+      "description": "Step back from a proposed solution to the underlying problem, surface hidden assumptions, and generate three structurally distinct approaches, including a non-obvious \"Move 37\" option, before writing any code.",
+      "author": {
+        "name": "Dan McAteer"
+      },
+      "license": "MIT",
+      "homepage": "https://github.com/DannyMac180/skills/tree/main/move-37",
+      "keywords": [
+        "problem-solving",
+        "planning"
+      ],
+      "category": "productivity"
+    },
+    {
+      "name": "fable-5-2-prompt-audit",
+      "source": "./fable-5-2-prompt-audit",
+      "strict": false,
+      "skills": [
+        "./"
+      ],
+      "description": "Audit a project's prompts and instructions for lines written for earlier Claude models that Anthropic says to reconsider on Claude Fable 5.2. Reports file, line, guidance and a proposed change; edits nothing without approval.",
+      "author": {
+        "name": "Dan McAteer"
+      },
+      "license": "MIT",
+      "homepage": "https://github.com/DannyMac180/skills/tree/main/fable-5-2-prompt-audit",
+      "keywords": [
+        "prompts",
+        "claude-md",
+        "migration"
+      ],
+      "category": "development"
+    },
+    {
+      "name": "explain-this",
+      "source": "./explain-this",
+      "strict": false,
+      "skills": [
+        "./"
+      ],
+      "description": "Explain papers, articles and code shaped by a persistent learner profile, with comprehension quizzes and spaced-repetition review. First run interviews you (~10 min) and creates ~/.explain-this/.",
+      "author": {
+        "name": "Dan McAteer"
+      },
+      "license": "MIT",
+      "homepage": "https://github.com/DannyMac180/skills/tree/main/explain-this",
+      "keywords": [
+        "learning",
+        "spaced-repetition",
+        "explain"
+      ],
+      "category": "learning"
+    },
+    {
+      "name": "codex-dynamic-workflows",
+      "source": "./codex-dynamic-workflows",
+      "strict": false,
+      "skills": [
+        "./"
+      ],
+      "description": "Plan and run supervised multi-agent workflows: an orchestration artifact, goal mode, subagents or simulated work packets, approval gates, integration, verification, and reusable workflow artifacts.",
+      "author": {
+        "name": "Dan McAteer"
+      },
+      "license": "MIT",
+      "homepage": "https://github.com/DannyMac180/skills/tree/main/codex-dynamic-workflows",
+      "keywords": [
+        "workflows",
+        "subagents",
+        "orchestration"
+      ],
       "category": "productivity"
     }
   ]
