@@ -62,7 +62,7 @@ npx skills add DannyMac180/skills --skill fable-5-2-prompt-audit
 Or point your agent at the folder:
 
 ```text
-Install the AI agent skill at https://github.com/DannyMac180/skills/tree/main/fable-5-2-prompt-audit
+Install the AI agent skill at https://github.com/DannyMac180/skills/tree/main/skills/fable-5-2-prompt-audit
 ```
 
 Or copy `fable-5-2-prompt-audit/` into your agent's skills directory (for Claude Code, `~/.claude/skills/`).

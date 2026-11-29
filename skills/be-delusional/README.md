@@ -55,7 +55,7 @@ npx skills add DannyMac180/skills --skill be-delusional
 Or point your agent at the folder:
 
 ```text
-Install the AI agent skill at https://github.com/DannyMac180/skills/tree/main/be-delusional
+Install the AI agent skill at https://github.com/DannyMac180/skills/tree/main/skills/be-delusional
 ```
 
 Or copy `be-delusional/` into your agent's skills directory (for Claude Code, `~/.claude/skills/`).

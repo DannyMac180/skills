@@ -45,7 +45,7 @@ npx skills add DannyMac180/skills --skill move-37
 Or point your agent at the folder:
 
 ```text
-Install the AI agent skill at https://github.com/DannyMac180/skills/tree/main/move-37
+Install the AI agent skill at https://github.com/DannyMac180/skills/tree/main/skills/move-37
 ```
 
 Or copy `move-37/` into your agent's skills directory (for Claude Code, `~/.claude/skills/`).
