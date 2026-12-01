@@ -8,13 +8,15 @@ Inspired by AlphaGo's Move 37 and Tobi Lütke's framing of AI as a musical instr
 
 Before implementing anything, it:
 
-1. Separates the **underlying problem** from your proposed implementation.
-2. Surfaces the **hidden assumptions** baked into your current framing.
-3. Proposes **three structurally distinct moves**:
+1. Checks for a **Direct-Move trap** (small bug fixes, security flags, or fixed protocol contracts) and declines to manufacture fake novelty when the conventional fix dominates.
+2. Separates the **underlying problem** from your proposed implementation.
+3. Surfaces **hidden assumptions** and explicitly **bans the high-prior set** (the obvious senior-engineer / HN-top-comment answers) so Move 37 cannot collapse into clichés.
+4. Runs a **5-axis orthogonal search** (binding time, representation/substrate, agency/control-flow inversion, contract dissolution, cross-domain transplant) with an **adversarial kill log** to filter out gimmicks and generic "add an AI agent" hand-waves.
+5. Proposes **three structurally distinct moves**:
    - **The Direct Move** — the strongest conventional baseline.
    - **The Upstream / Elimination Move** — dissolving the problem by changing something else upstream.
-   - **Move 37** — a grounded, non-obvious approach a human practitioner would rarely reach for first.
-4. Gives the sharpest risk and a cheap validation test for each, makes a recommendation, and stops so you can choose before it builds.
+   - **Move 37** — the single low-prior, high-leverage survivor from the search.
+6. Gives the sharpest failure mode and a <=1-day validation test for each, makes an honest recommendation, and stops so you can choose before it builds.
 
 ## Examples
 
