@@ -1,20 +1,12 @@
 ---
 name: modsmith
 description: >
-  Patterns, cost review and ready templates for Claude Mods (Claude Code
-  plugins whose behaviour is a function-hooks module). Adds what the built-in
-  mod authoring does not: proven designs (fork-check-draw, tool + ledger, mode
-  registry, artifact-backed state), prompt-cache and token-cost review, a
-  vetting pass for someone else's mod, and rules for mods that compose. USE
-  WHEN: build a mod, make a claude mod, mod templates, quiz me after each
-  turn, assumptions tool / register_assumption, supervisor that checks the
-  turn, next-steps check, mode selector / mode registry, effort by domain,
-  model router that keeps the cache, prompt cache cost of a mod, what does
-  this mod cost per turn, review or vet someone's mod before installing, mods
-  that work together, Kanban artifact as shared project state. NOT FOR:
-  classic shell-command hooks in settings.json (PreToolUse etc.), a plain
-  skill or slash command, MCP server authoring, or looking up the hooks API
-  itself (use the engine's plugin-authoring guidance and generated types).
+  Patterns, templates, prompt-cache/token-cost review, vetting, and composition
+  rules for Claude Mods (function-hook plugins): quiz-after, assumption ledger,
+  supervisor, mode registry, effort modes, and shared Kanban state. USE WHEN:
+  build/vet a Claude mod, mod templates, per-turn cache cost of a mod, mods that
+  compose. NOT FOR: shell hooks in settings.json, plain skills, MCP servers, or
+  hooks API lookup.
 ---
 
 # ModSmith

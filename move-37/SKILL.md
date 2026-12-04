@@ -1,13 +1,12 @@
 ---
 name: move-37
 description: >
-  Step back from a proposed solution to the underlying problem, ban the obvious
-  high-prior answers, search across orthogonal structural axes, and filter for a
-  low-prior, high-leverage "Move 37" that beats the conventional baseline. Stops
-  for the user to choose before executing. USE WHEN: /move-37, "give me a Move
-  37", "reframe this problem", "what am I missing here", "propose unconventional
-  approaches", "don't just implement my first idea". NOT FOR: routine mechanical
-  edits, formatting, or tasks where the approach is already settled.
+  Step back from a proposed solution to the real problem, ban obvious high-prior
+  answers, search five orthogonal structural axes, and filter for a grounded
+  "Move 37" that beats the baseline. Stops for you to choose before executing.
+  USE WHEN: /move-37, "give me a Move 37", "reframe this problem", "what am I
+  missing", "unconventional approaches". NOT FOR: routine edits, formatting, or
+  settled architectures.
 ---
 
 # Move 37

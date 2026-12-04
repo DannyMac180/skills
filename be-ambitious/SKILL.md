@@ -2,14 +2,11 @@
 name: be-ambitious
 description: >
   Turn a task or prompt into a deeper version of itself, not a bigger one.
-  Before rewriting, say what a top professional in the field would do that the
-  user isn't asking for, the rawest source material they would start from, the
-  specific methods and tools they would use, and what (other than the user or
-  the model) would show the result is right. Then rewrite the prompt to ask for
-  exactly that. USE WHEN: /be-ambitious, "be ambitious", "make this prompt
-  deeper", "what would an expert do here", "raise the bar on this task",
-  "rewrite my prompt like a pro would ask it". NOT FOR: expanding scope,
-  adding features, or general prompt polishing for tone or length.
+  Before rewriting, names what a top pro would add, the rawest source material,
+  specific methods/tools, and an external check proving it's right, then
+  rewrites the prompt and stops. USE WHEN: /be-ambitious, "be ambitious", "make
+  this prompt deeper", "what would an expert do here", "raise the bar". NOT FOR:
+  expanding scope, adding features, or tone/length polishing.
 ---
 
 # Be ambitious

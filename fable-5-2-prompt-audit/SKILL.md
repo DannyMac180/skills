@@ -1,19 +1,12 @@
 ---
 name: fable-5-2-prompt-audit
 description: >
-  Audit the prompts and instructions in a project for lines written for
-  earlier Claude models that Anthropic says to reconsider on Claude Fable 5.2:
-  standing delegation rules, token budgets written into the prompt, harness
-  code that edits earlier turns, "treat that answer as done" lines,
-  think-less instructions, hard style limits, and cautions that have piled up
-  in notes and memory. Reports each finding with file and line, the guidance
-  it conflicts with, and a proposed change; edits nothing without approval.
-  USE WHEN: "audit my prompts for Fable 5.2", "review my instructions for
-  Fable 5.2", "migrate my prompts / system prompt / skills / CLAUDE.md to
-  Fable 5.2", "which of my instructions were written for an older model",
-  fable-5-2-prompt-audit. NOT FOR: general CLAUDE.md or prompt quality
-  improvement, writing new prompts, API parameter migration, or tuning effort
-  levels.
+  Audit project prompts and instructions for lines written for earlier Claude
+  models that Anthropic says to reconsider on Claude Fable 5.2 (delegation
+  rules, prompt token budgets, turn-editing harnesses, think-less lines, hard
+  style caps). Reports file, line, rationale, and proposed edit without changing
+  files. USE WHEN: audit/review/migrate prompts or CLAUDE.md for Fable 5.2,
+  fable-5-2-prompt-audit. NOT FOR: general prompt writing or effort tuning.
 ---
 
 # Fable 5.2 prompt audit

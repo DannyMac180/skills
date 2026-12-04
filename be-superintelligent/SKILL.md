@@ -1,18 +1,13 @@
 ---
 name: be-superintelligent
 description: >
-  Break dual conservatism (both yours and the model's) on any project, task,
-  roadmap, or backlog by mentally modeling your agent as a superintelligence
-  paired with a 4-layer anti-slop verification harness. Runs Addy Osmani's ÷30
-  constraint triage (Real, Inherited, Verification), upgrades the plan to a
-  10x–100x play with upfront kill criteria, outputs an unscripted goal +
-  guardrails + Definition of Done prompt, and maintains an IMPOSSIBLE.md log in
-  the repo when ambitious runs hit a wall. USE WHEN: /be-superintelligent,
-  "be superintelligent", "divide by 30", "move the machines", "push this
-  roadmap", "why not tomorrow", "log to IMPOSSIBLE.md", "rerun IMPOSSIBLE.md".
-  NOT FOR: trivial one-line edits, formatting fixes, or tasks where you only
-  want deeper domain craft (/be-ambitious), a single-axis metric leap
-  (/be-delusional), or an architectural reframe (/move-37).
+  Break dual conservatism on any project, task, roadmap, or backlog by modeling
+  your agent as a superintelligence with a 4-layer anti-slop harness. Runs Addy
+  Osmani's ÷30 constraint triage, picks a 10x–100x play with kill criteria,
+  emits an unscripted prompt, and logs/reruns ceilings in IMPOSSIBLE.md. USE
+  WHEN: /be-superintelligent, "divide by 30", "move the machines", "why not
+  tomorrow", "log/rerun IMPOSSIBLE.md". NOT FOR: tiny edits, craft depth
+  (/be-ambitious), or reframing (/move-37).
 ---
 
 # Be superintelligent
