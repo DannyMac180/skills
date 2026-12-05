@@ -4,9 +4,12 @@ Public AI agent skills by [DannyMac180](https://github.com/DannyMac180).
 
 ## Go deeper
 
-I write [**Attention Heads**](https://www.attentionheads.ai/?utm_source=github&utm_medium=readme&utm_campaign=skills) — deep, evidence-backed writing on AI, cognition, and agentic engineering. The **Agentic Engineering Field Notes** series is where I publish practical advice on the craft of using AI. [Subscribe](https://www.attentionheads.ai/subscribe?utm_source=github&utm_medium=readme&utm_campaign=skills) to get new posts to your inbox.
+> **Part of Attention Heads Agent Skills**  
+> Every skill in this repo is free, open-source, and installable in one click. For field notes, before/after benchmarks, and new skill releases as they ship, read the companion dispatches at **[attentionheads.ai/s/agent-skills](https://www.attentionheads.ai/s/agent-skills?utm_source=github&utm_medium=readme&utm_campaign=skills-repo)** or [subscribe free](https://www.attentionheads.ai/subscribe?utm_source=github&utm_medium=readme&utm_campaign=skills-repo).
 
 ## Available Skills
+
+- [`worldview-eval`](./worldview-eval/) ([observatory](https://observatory.attentionheads.ai?utm_source=github&utm_medium=readme&utm_campaign=worldview-eval)) - Run reproducible, audit-hardened Attention Heads Model Observatory evaluations (PI-18 Primal World Beliefs, Worldview-42, Epistemic Backbone v0.2, and Behavioral Fuzzer) with immutable JSONL provenance and negative-control verification.
 
 - [`modsmith`](./modsmith/) - ModSmith: ready-made Claude Mods (quiz after the turn, assumption ledger, next-steps supervisor, mode registry, effort modes, shared Kanban dashboard) plus the judgment Claude Code's built-in mod authoring leaves out: per-turn token and prompt-cache review, vetting someone else's mod before installing, and rules for mods that compose.
 - [`codex-dynamic-workflows`](./codex-dynamic-workflows/) - Plan and run supervised AI-agent dynamic workflows with goal mode, subagents or simulated work packets, approval gates, integration, verification, and reusable workflow artifacts.
