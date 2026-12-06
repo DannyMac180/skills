@@ -87,6 +87,35 @@
       "source": "./modsmith/templates/artifact-dashboard",
       "description": "A one-line summary of a shared Kanban artifact above the prompt, so several Claude sessions work from the same board. No model tokens.",
       "category": "productivity"
+    },
+    {
+      "name": "slop-editor",
+      "source": "./slop-editor",
+      "strict": false,
+      "skills": [
+        "./skills/slop-editor",
+        "./skills/slop-think",
+        "./skills/slop-outline",
+        "./skills/slop-cold-read",
+        "./skills/slop-cut",
+        "./skills/slop-variations",
+        "./skills/slop-play",
+        "./skills/slop-short"
+      ],
+      "description": "Eight user-invoked writing and editing skills based on Felix Rieseberg's 'The slop machine is a great editor': router, thought partner, McPhee outlines, cold first-reader critique, Stephen King -10% cut, 5-variation flow riffs, language play, and a fast short-form editor for tweets and Substack Notes.",
+      "version": "0.1.0",
+      "author": {
+        "name": "Dan McAteer"
+      },
+      "license": "MIT",
+      "homepage": "https://github.com/DannyMac180/skills/tree/main/slop-editor",
+      "keywords": [
+        "writing",
+        "editing",
+        "copy-editor",
+        "skills"
+      ],
+      "category": "productivity"
     }
   ]
 }
