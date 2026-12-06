@@ -9,6 +9,8 @@ Public AI agent skills by [DannyMac180](https://github.com/DannyMac180).
 
 ## Available Skills
 
+- [`earn-your-tokens`](./earn-your-tokens/) - Audit all unstructured agent-facing text in a repo (`AGENTS.md`, `CLAUDE.md`, skills, rules, specs), replace enforceable rules with executable code, types, lints, and tests, and run a 3×3 blinded ablation eval with a pre-registered prune rule to delete whatever fails to earn its context window.
+
 - [`worldview-eval`](./worldview-eval/) ([observatory](https://observatory.attentionheads.ai?utm_source=github&utm_medium=readme&utm_campaign=worldview-eval)) - Run reproducible, audit-hardened Attention Heads Model Observatory evaluations (PI-18 Primal World Beliefs, Worldview-42, Epistemic Backbone v0.2, and Behavioral Fuzzer) with immutable JSONL provenance and negative-control verification.
 
 - [`modsmith`](./modsmith/) - ModSmith: ready-made Claude Mods (quiz after the turn, assumption ledger, next-steps supervisor, mode registry, effort modes, shared Kanban dashboard) plus the judgment Claude Code's built-in mod authoring leaves out: per-turn token and prompt-cache review, vetting someone else's mod before installing, and rules for mods that compose.
