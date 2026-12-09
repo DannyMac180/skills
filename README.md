@@ -9,6 +9,10 @@ Public AI agent skills by [DannyMac180](https://github.com/DannyMac180).
 
 ## Available Skills
 
+- [`harness-audit`](./harness-audit/) - Audit any agent harness (loop mechanics, tools, sub-agent orchestration, context management, resource signals, and request settings) for anti-patterns and stale model workarounds across any LLM provider or framework. Reports findings with `file:line`, provenance, and confidence plus a proposed diff and verification plan without editing files.
+
+- [`prompt-audit`](./prompt-audit/) - Audit prompts, tool descriptions, and agent instruction files (`AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.cursorrules`, skills, rules, subagent definitions, and system prompts in code) for dated prompting patterns, stale repo facts, and contradictions across any LLM provider or coding harness. Reports findings and a proposed diff without editing files.
+
 - [`earn-your-tokens`](./earn-your-tokens/) - Audit all unstructured agent-facing text in a repo (`AGENTS.md`, `CLAUDE.md`, skills, rules, specs), replace enforceable rules with executable code, types, lints, and tests, and run a 3×3 blinded ablation eval with a pre-registered prune rule to delete whatever fails to earn its context window.
 
 - [`slop-editor`](./slop-editor/) - Eight user-invoked writing and editing skills based on Felix Rieseberg's *"The slop machine is a great editor"*: `/slop-editor` router, `/slop-think` (thought partner, zero prose), `/slop-outline` (3–4 McPhee structural skeletons + human-only dirty-draft reminder), `/slop-cold-read` (fresh-context first-reader critique), `/slop-cut` (Stephen King's `-10%` trim), `/slop-variations` (5 distinct rewrites of one passage), `/slop-play` (playful literary lenses), and `/slop-short` (fast chat-native editor for tweets and Substack Notes).
