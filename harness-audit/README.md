@@ -2,12 +2,12 @@
 
 Provider- and framework-agnostic agent harness audit skill. Finds stale model workarounds, broken loop/context/caching mechanics, over-constrained orchestration, and missing resource signals in any agent harness (Anthropic, OpenAI, Gemini, open-weights, LangGraph, Vercel AI SDK, Agent SDKs, or custom loops).
 
-Adapted from Lance Martin's [*"Unhobbling agent harnesses"*](https://claude.dev/blog/unhobbling-agent-harnesses/) and Anthropic's `harness-audit` guidance, generalized for any model or harness.
+Adapted from Lance Martin's [*"Unhobbling agent harnesses"*](https://claude.dev/blog/unhobbling-agent-harnesses/) and Anthropic's `harness-audit` guidance, generalized for any model or harness. The rows on approval layers, command-text rules, sandbox fallbacks, completion gates, and review loops follow Lydia Hallie's [*"Rethinking Claude Code best practices"*](https://claude.dev/blog/rethinking-claude-code-best-practices/).
 
 ## What it does
 
 1. **Establishes scope, provider(s), and target model** non-interactively and states assumptions upfront.
-2. **Inventories the harness surface** — loop limits, tools and preconditions, context/compaction management, sub-agents and review stages, injected text, request settings, session-start/resume hooks, plus optional usage logs and run transcripts.
+2. **Inventories the harness surface** — loop limits, tools and preconditions, permissions and execution environment, completion and review gates, context/compaction management, sub-agents and review stages, injected text, request settings, session-start/resume hooks, plus optional usage logs and run transcripts.
 3. **Establishes provenance** via read-only git history and comments to tie each component to the model and failure it was added for.
 4. **Classifies every component** into four classes (*guards the model now supplies itself*, *per-model settings*, *measured values*, *facts/capabilities the model cannot supply itself*).
 5. **Scans four anti-pattern groups + missing signals** (`references/patterns.md`) filtered through a binding keep list (`references/keep-list.md`).

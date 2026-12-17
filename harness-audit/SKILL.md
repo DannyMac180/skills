@@ -26,6 +26,8 @@ If the request did not also ask for a prompt audit, note in the report that `pro
 2. A compaction trigger sits below the provider's default with no recorded measurement on the target.
 3. An unenforced token budget shown to the model sits below a viable minimum for the task/API with no recorded measurement on the target.
 
+A loop with no bound at all is a different case: adding the missing bound (review rounds, low-severity findings per review, retries of a failing completion check) is an `add`, while its value stays Class 3. Propose it as a named constant with a starting value commented as not yet measured on the target, and list the measurement beside it.
+
 **A clean harness is a valid outcome.** An audit that finds nothing should change nothing.
 
 **Two deliverables, always:**
@@ -59,6 +61,8 @@ List every component (one line per component) before judging any of it:
 - **The loop:** turn, step, tool-call, wall-clock, and spend limits, and which ones the model is shown; stop conditions; handling of `max_tokens` / length truncation, refusals, empty replies, interrupts, and restarts.
 - **Tools and their results:** which tools are loaded and when; harness-enforced preconditions (read-before-edit checks, confirmation gates); result formatting, truncation, paging, and error shapes; how long-running tool completions reach the model.
 - **Context management:** compaction or summarization code, context resets and session rotation, anything that mutates earlier turns/system prompt/tools mid-session, any token or context countdown shown to the model.
+- **Permissions and execution environment:** approval modes and bypass flags, allow/deny lists and how they match (exact, prefix, glob), policy classifiers and what they do after a block, sandbox scope and fallbacks, which credentials child processes inherit, and which of these controls load in each context the agent runs in (local, remote/cloud worker, sub-agent or thread, headless/CI). Where the configuration lives in a coding-agent settings file this audit does not read, record it as "not visible in audited scope".
+- **Completion and review gates:** what runs between the model's last turn and the result being accepted (stop checks, CI, reviewer and fix loops), their retry and round bounds, how runner errors and timeouts are classified, and whether the worker can edit the files that decide what passes.
 - **Sub-agents and review stages:** spawn sites and limits, blocking vs. non-blocking hand-offs, worker briefs, reviewer/evaluator/second-opinion calls, double-check loops; for specialist agents, what each owns, what routes between them, and which run sequentially or read the same data.
 - **Injected text:** reminders appended to tool results or user turns, per-edit diagnostics, periodic cadence injections, and any date or elapsed-time signal shown to the model.
 - **Request settings:** model IDs, thinking/reasoning config, effort parameter, `max_tokens`, `tool_choice`, output schemas, prompt-cache breakpoints and TTL, retry/fallback logic, streaming, and timeouts (client, gateway/proxy, job host).
@@ -96,9 +100,11 @@ Record one provenance line per component (e.g., `"read-before-edit gate: added f
 Ask one question: **could the target model already know this, or do this, on its own?** Sort every component into one of four classes:
 
 1. **Guards the model now supplies itself** — preconditions it can judge, planning aids, steering it follows unprompted. Removal candidates, tested one at a time.
-2. **Per-model settings** — delegation, verification, progress updates, autonomy, tool-use triggers, batching. Never removed wholesale: re-set for the target model, and re-set again on the next model upgrade.
+2. **Per-model settings** — delegation, verification, progress updates, autonomy, approval, tool-use triggers, batching. Never removed wholesale: re-set for the target model, and re-set again on the next model upgrade.
 3. **Measured values** — effort/reasoning level, `max_tokens`, caps, timeouts, budgets, compaction thresholds, concurrency, rate limits. Keep when a measurement on the target model is recorded; otherwise `measure` (with no invented value outside the Prime Directive's three exceptions).
 4. **Facts and capabilities the model cannot supply itself** — what the user can see, how output renders, that compaction is active, dates/elapsed time, permission boundaries, completion paths for long-running work, staleness checks (file changed since read). These stay.
+
+A model trusted with more judgment runs longer with nobody watching, so it needs fewer guards on its judgment and more structure around what it can reach. For each job a person does not do during a run — steering, approving, refusing, checking — record what does it: the model, the harness, or the environment. "Nothing" is a finding. Guards on actions that cannot be undone belong in the harness or environment and are never Class 1.
 
 **Done when:** every component is assigned to Class 1, 2, 3, or 4.
 
@@ -111,11 +117,11 @@ Work systematically through:
 - **Group H2** — Per-model settings (re-set, never remove wholesale)
 - **Group H3** — Mechanics that break on frontier models
 - **Group H4** — Model-independent harness bugs
-- **Worth adding** — Broken-task/environment report tool (unattended harnesses) and date / elapsed-time signals
+- **Worth adding** — Broken-task/environment report tool (unattended harnesses), date / elapsed-time signals, and a deterministic completion gate (unattended harnesses)
 
 Use the greppable **Signals** in `references/patterns.md` as starting points, then read the surrounding code in full so you do not miss keep-list exceptions.
 
-**Done when:** every group and both "Worth adding" checks have been evaluated against the inventory and filtered through the keep list.
+**Done when:** every group and each "Worth adding" check has been evaluated against the inventory and filtered through the keep list.
 
 ## Step 5: Produce the audit report
 
@@ -135,7 +141,7 @@ Structure the report in this order:
    - **Why obsolete / mechanism:** 1–2 sentences tying it to the target model's behavior or harness mechanics
    - **Confidence:**
      - **High:** target model docs/release notes confirm the behavior, the configuration errors on the target, or a model-independent bug (Group H4) is directly observed in code.
-     - **Medium:** the row's mechanism applies and provenance ties the component to an older model or no failure; or >1 transcript shows tool struggle; or a "Worth adding" piece is missing in a qualifying harness.
+     - **Medium:** the row's mechanism applies and provenance ties the component to an older model or no failure; or >1 transcript shows tool struggle; or a "Worth adding" piece is missing in a qualifying harness; or a Group H4 row fires on something absent (no record of standing constraints, no write block on a gate, a control missing in one execution context) rather than on a failing path visible in code.
      - **Low:** pattern match only or provenance unknown; `flag`, no diff hunk.
    - **Action:** `remove`, `rewrite` (give replacement), `add` (give new code), `re-set` (Group H2, or the two Prime Directive threshold exceptions), `measure` (Class 3 — name the measurement and metric), or `flag`.
 
@@ -161,4 +167,5 @@ Every behavioral change is a hypothesis, not a conclusion. Hand the user this ve
 4. **Compare like with like:** hold tasks, model, effort, and settings constant except the single finding under test, and run both arms in the same window.
 5. **Score more than headline accuracy:** track **cost per completed task** (all calls, sub-agents, and retries across every billing class), turns, latency, and capped/truncated runs. Removing dead weight moves cost first; lifting a limit can raise cost and score together.
 6. **Read failing transcripts before reverting:** verify whether the regression is real or an eval/task artifact.
-7. **Re-audit on every model release and major harness change:** re-set Group H2 settings, re-test Group H1 removals and Group H3 fixes, and re-measure Class 3 values.
+7. **Prove each gate by breaking it:** for an added or changed completion check, sandbox, or block, trigger it on purpose (a test broken deliberately, a write outside the workspace, a blocked command) and confirm the agent is sent back or stopped, using test data and fake secrets only.
+8. **Re-audit on every model release and major harness change:** re-set Group H2 settings, re-test Group H1 removals and Group H3 fixes, and re-measure Class 3 values.

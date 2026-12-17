@@ -18,7 +18,7 @@ Because frontier models follow instructions more closely and more literally than
 
 **Two kinds of surface, one audit:**
 1. **Application prompts** — system prompts and prompt-assembly code, tool/MCP descriptions, few-shot blocks, and request-building code.
-2. **Coding-agent configuration** — `AGENTS.md`, `CLAUDE.md`, `CLAUDE.local.md`, `GEMINI.md`, `.cursorrules`, `.cursor/rules/**`, `.claude/**`, `.codex/**`, `.agents/**`, `SKILL.md` files and sibling docs, custom commands, subagent definitions, output styles, and agent memory/notes.
+2. **Coding-agent configuration** — `AGENTS.md`, `CLAUDE.md`, `CLAUDE.local.md`, `GEMINI.md`, `.cursorrules`, `.cursor/rules/**`, `.claude/**`, `.codex/**`, `.agents/**`, `SKILL.md` files and sibling docs, custom commands, subagent definitions, reviewer instruction files (e.g., `REVIEW.md`), output styles, and agent memory/notes.
 
 A repo can hold one or both. If Step 1 discovers agent-loop code and `harness-audit` was not also requested, recommend `harness-audit` at the end of the report.
 
@@ -60,7 +60,7 @@ Find everything that reaches the model as text, skipping dependency/build folder
 
 - **System prompts & assembly code:** string templates, f-strings, prompt files (`prompts/`, `*.prompt`), conditional sections. Read pieces that load together as one combined text so you can spot contradictions (Group 2).
 - **Tool & MCP descriptions:** `description` fields and parameter descriptions in tool schemas.
-- **Agent instruction & config files:** `AGENTS.md`, `CLAUDE.md`, `CLAUDE.local.md`, `GEMINI.md`, `.cursorrules`, `.cursor/rules/**`, `.claude/` (rules, skills, commands, subagents, output styles), `.codex/`, `.agents/`, `SKILL.md` and sibling reference docs, plus agent memory/notes files.
+- **Agent instruction & config files:** `AGENTS.md`, `CLAUDE.md`, `CLAUDE.local.md`, `GEMINI.md`, `.cursorrules`, `.cursor/rules/**`, `.claude/` (rules, skills, commands, subagents, output styles), `.codex/`, `.agents/`, `SKILL.md` and sibling reference docs, reviewer instruction files (e.g., `REVIEW.md`), plus agent memory/notes files.
 - **Request-building code:** model IDs, thinking/reasoning config, effort, sampling parameters, stop sequences, assistant prefill construction, structured-output/JSON retry loops, beta headers.
 - **Few-shot blocks & embedded examples**, wherever they live.
 
@@ -84,10 +84,11 @@ Prompts can also be dated by idioms (`<scratchpad>`/`<brainstorm>` tags, `"think
 
 ## Step 3: Classify every line — the deletion rule
 
-For each instruction, ask one question: **could the target model already know this?**
+For each instruction, ask one question: **could the target model already know this?** For a coding-agent instruction file, that includes anything the agent can read from the repository it works in.
 
 - **Keep what only the author knows:** audience, product, environment facts, quality bar, tool contracts and mechanics, genuinely hard judgment calls, and the *reasons* behind constraints. Context is never cruft.
 - **Challenge behavioral constraints:** restatements of trained defaults (`"be accurate and helpful"`), behaviors frontier models do unprompted (planning, thoroughness, tool use), and workarounds for failures the target model no longer exhibits.
+- **Sort hard rules by reversibility:** for each `never` / `always` / `must` line, ask whether one mistake could be undone. If it could, the rule is a plain sentence with its reason. If it could not, prose alone is the wrong home for it — it also needs enforcement outside the model (Group 2, *Hard rules that live only in prose*).
 
 **Done when:** every candidate line is separated into context (keep) vs. behavioral constraint/workaround (evaluate in Step 4).
 
@@ -97,7 +98,7 @@ Read [`references/patterns.md`](references/patterns.md) and [`references/keep-li
 
 Work systematically through all four groups:
 - **Group 1 — Dated prompt text** (`1a` Pressure language/boosters, `1b` Scaffolds replaced by API/model features, `1c` Over-specification, `1d` Fossils, `1e` Prohibition clusters, `1f` Output-shaping choreography, `1g` Code-ownership framing)
-- **Group 2 — Brittle skill & instruction files** (verbosity, wrong degrees of freedom, recency trap, blanket approval gates, volatile/stale specifics, cross-file contradictions, time-sensitive text, history narratives, trigger-case enumeration)
+- **Group 2 — Brittle skill & instruction files** (verbosity, codebase tours, tool-checkable rules in prose, hard rules that live only in prose, standing procedures in always-loaded files, wrong degrees of freedom, recency trap, blanket approval gates, volatile/stale specifics, cross-file contradictions, time-sensitive text, history narratives, trigger-case enumeration)
 - **Group 3 — Tool descriptions** (under-description, over-steering boosters, misplaced examples/protocols, scolding cross-references, duplicated tool lists in system prompts, overlapping/always-loaded catalogs)
 - **Group 4 — Request config & architecture** (mark `not applicable` in one line if Step 1 found no request-building code, except sub-agent roster checks)
 
@@ -126,7 +127,7 @@ Structure the report in this order:
      - **Low:** heuristic or idiom-dating only; `flag`, no edit.
    - **Action:** `remove`, `rewrite` (give replacement), `move` (say where), `replace-with-API-feature`, `add` (e.g., fuller tool contract), or `flag` (no edit proposed).
 
-**Flag-versus-fix threshold:** Any High- or Medium-confidence match to a documented row gets a concrete proposed fix — do not downgrade it to `flag` because it "seems minor" or "is a product judgment." Reserve `flag` for Low-confidence heuristics, unresolved Group 2 conflicts, changes touching files outside the project, conflicts that would weaken a prohibition/limit/approval/safety rule, safety checks without a written policy (keep list #12), and rows explicitly marked `flag`.
+**Flag-versus-fix threshold:** Any High- or Medium-confidence match to a documented row gets a concrete proposed fix — do not downgrade it to `flag` because it "seems minor" or "is a product judgment." Reserve `flag` for Low-confidence heuristics, unresolved Group 2 conflicts, changes touching files outside the project, conflicts that would weaken a prohibition/limit/approval/safety rule, safety checks without a written policy (keep list #12), hard rules or tool-checkable rules with no enforcement visible in audited scope, and rows explicitly marked `flag`.
 
 5. **Next step (when applicable):** If Step 1 found agent-loop code and `harness-audit` was not run alongside this audit, close with one line recommending `harness-audit` for loop limits, sub-agents, context management, and tool-result handling.
 
