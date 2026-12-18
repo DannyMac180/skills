@@ -1,4 +1,4 @@
 interface:
-  display_name: "Discover Your Genius"
+  display_name: "discover-your-genius"
   short_description: "Find the creative pattern in work you keep returning to"
   default_prompt: "Use $discover-your-genius to help me recognize a creative strength from my own examples or a short interview."
