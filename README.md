@@ -9,6 +9,8 @@ Public AI agent skills by [DannyMac180](https://github.com/DannyMac180).
 
 ## Available Skills
 
+- [`discover-your-genius`](./discover-your-genius/) - Find a recurring creative strength in work you choose to share or through a short interview. Correct the interpretation, name it together, and try a seven-day experiment. Includes an optional offline interactive portrait.
+
 - [`harness-audit`](./harness-audit/) - Audit any agent harness (loop mechanics, tools, sub-agent orchestration, context management, resource signals, and request settings) for anti-patterns and stale model workarounds across any LLM provider or framework. Reports findings with `file:line`, provenance, and confidence plus a proposed diff and verification plan without editing files.
 
 - [`prompt-audit`](./prompt-audit/) - Audit prompts, tool descriptions, and agent instruction files (`AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.cursorrules`, skills, rules, subagent definitions, and system prompts in code) for dated prompting patterns, stale repo facts, and contradictions across any LLM provider or coding harness. Reports findings and a proposed diff without editing files.
