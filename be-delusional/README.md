@@ -2,6 +2,8 @@
 
 A small skill from [Attention Heads](https://www.attentionheads.ai/?utm_source=github&utm_medium=readme&utm_campaign=skills). Give it any task or improvement idea and it cranks the target up by an order of magnitude—turning tame, incremental requests into bold, concrete, verifiable prompts.
 
+For field notes, before/after benchmarks, and new skill releases as they ship, [subscribe free](https://www.attentionheads.ai/subscribe?utm_source=github&utm_medium=readme&utm_campaign=be-delusional).
+
 Inspired by [Lauren Tan (@poteto)](https://x.com/poteto/status/2126754224843473374):
 
 > your prompts should feel a little delusional
