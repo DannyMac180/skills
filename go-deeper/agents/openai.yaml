@@ -1,0 +1,4 @@
+interface:
+  display_name: "go-deeper"
+  short_description: "Explore your work and life through evidence and dialogue"
+  default_prompt: "Use $go-deeper to explore what I may be missing in the subject we are discussing, using my examples and how I experience it now."
