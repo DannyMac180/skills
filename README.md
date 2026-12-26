@@ -9,6 +9,8 @@ Public AI agent skills by [DannyMac180](https://github.com/DannyMac180).
 
 ## Available Skills
 
+- [`who-said-that`](./who-said-that/) - Find the rules your agent made up for itself, trace each one to what you actually said, and keep, narrow or remove it after you approve. Also flags out-of-date notes and checks the current session for work it skipped over a constraint you never set. History lookup is written for Claude Code.
+
 - [`discover-your-genius`](./discover-your-genius/) - Find a recurring creative strength in work you choose to share or through a short interview. Correct the interpretation, name it together, and try a seven-day experiment. Includes an optional offline interactive portrait.
 
 - [`harness-audit`](./harness-audit/) - Audit any agent harness (loop mechanics, tools, sub-agent orchestration, context management, resource signals, and request settings) for anti-patterns and stale model workarounds across any LLM provider or framework. Reports findings with `file:line`, provenance, and confidence plus a proposed diff and verification plan without editing files.

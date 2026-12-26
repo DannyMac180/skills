@@ -1,0 +1,4 @@
+interface:
+  display_name: "who-said-that"
+  short_description: "Clear out rules your agent made up, using what you said"
+  default_prompt: "Use $who-said-that to check which rules you are following that I never set, and what they made you skip."
