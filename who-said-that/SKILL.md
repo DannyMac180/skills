@@ -2,11 +2,11 @@
 name: who-said-that
 description: >
   Find the rules an AI agent made up for itself, trace each one to what the user
-  actually said, and propose which to keep, narrow or retire. Flags notes that have gone out of date. Also checks the
-  current session for work that was skipped, narrowed or delayed over a constraint
-  the user only mentioned in passing. Use when an agent is overcautious, keeps
-  asking permission, cites rules the user doesn't recognize, or for a regular
-  cleanout of memory and instruction files. For dated prompt wording, use prompt-audit.
+  actually said, and propose which to keep, narrow or retire. Flags outdated notes.
+  Also checks the current session for work that was skipped, narrowed or delayed over
+  a constraint the user only mentioned in passing. Use when an agent is overcautious,
+  keeps asking permission, cites rules the user doesn't recognize, or for a regular
+  cleanout of saved rules. For dated prompt wording, use prompt-audit.
 ---
 
 # Who Said That?
